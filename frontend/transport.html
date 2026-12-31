@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D truck and van loading planner | PackVision</title>
+  <meta name="description" content="Arrange packed boxes in a van, truck or container in 3D, by stop, weight limit and order of loading, with an estimate of the delivery cost.">
+  <link rel="canonical" href="https://packvision.onrender.com/transport.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PackVision">
+  <meta property="og:title" content="3D truck and van loading planner | PackVision">
+  <meta property="og:description" content="Arrange packed boxes in a van, truck or container in 3D, by stop, weight limit and order of loading, with an estimate of the delivery cost.">
+  <meta property="og:url" content="https://packvision.onrender.com/transport.html">
+  <meta property="og:image" content="https://packvision.onrender.com/img/packvision.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A packed box shown in 3D in PackVision">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231557d0'/%3E%3Cpath d='M12 5l6 3.4v7L12 19l-6-3.6v-7zM6 8.4l6 3.4 6-3.4M12 11.8V19' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b2447">
+  <link rel="preload" href="vendor/manrope/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="importmap">{"imports": {"three": "./vendor/three/three.module.js"}}</script>
+  <link rel="modulepreload" href="js/account.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/box-counts.js">
+  <link rel="modulepreload" href="js/common.js">
+  <link rel="modulepreload" href="js/demo-stages.js">
+  <link rel="modulepreload" href="js/device-copy.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="js/order-colors.js">
+  <link rel="modulepreload" href="js/prices.js">
+  <link rel="modulepreload" href="js/shell.js">
+  <link rel="modulepreload" href="js/shipment.js">
+  <link rel="modulepreload" href="js/shipment-state.js">
+  <link rel="modulepreload" href="js/step-state.js">
+  <link rel="modulepreload" href="js/steps.js">
+  <link rel="modulepreload" href="js/tabs.js">
+  <link rel="modulepreload" href="js/viewer.js">
+  <script type="module" src="js/transport.js"></script>
+</head>
+<body data-page="transport">
+  <div id="shell">
+    <header class="sidebar"><a class="brand" href="index.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>PackVision</a></header>
+    <div class="bar"><div class="title"><h1>Load vehicle</h1><p>Choose what to deliver and see where each box goes.</p></div><div class="journey"><p class="journey-order">Loading…</p><ol><li><a><span class="dot">1</span></a></li></ol></div></div>
+  </div>
+  <main class="work">
+    <section class="stage" aria-label="3D view of the vehicle">
+      <script>try { if (!localStorage.getItem('packvision.loaded')) document.currentScript.parentElement.classList.add('bare'); } catch { /* the view starts at full height */ }</script>
+      <div class="view">
+        <div id="viewer"></div>
+        <p id="viewer-error" class="error" hidden></p>
+        <p id="viewer-empty">Choose what to deliver, then press “Arrange the boxes”.</p>
+      </div>
+      <div id="stage-controls" hidden>
+        <div id="trip-tabs" class="row" role="group" aria-label="Trips"></div>
+        <div id="steps">
+          <button id="step-reset" type="button">Reset</button>
+          <button id="step-back" type="button">Previous step</button>
+          <button id="step-play" type="button">Play</button>
+          <button id="step-next" type="button">Next step</button>
+          <input id="step-slider" type="range" min="0" step="1" aria-label="Loading step">
+          <p id="step-text" role="status"></p>
+          <p id="step-key">The door is at the right end. <span class="for-mouse">Drag to turn, scroll to zoom, click a box to find it.</span><span class="for-touch">Swipe sideways to turn, pinch to zoom, tap a box to find it.</span></p>
+        </div>
+        <ul id="stop-key" class="row" aria-label="Orders"></ul>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="tabs"><button data-panel="delivery-panel">Choose</button><button data-panel="result-panel">Result</button><button data-panel="prices-panel">Cost settings</button></div>
+      <section id="delivery-panel">
+        <h2>1. Your vehicle</h2>
+        <label id="vehicle-row" class="field"><span class="hidden-text">Vehicle</span><select id="vehicle" form="delivery"></select></label>
+        <p id="vehicle-size" class="quiet"></p>
+        <button id="vehicle-open" type="button">+ New vehicle</button>
+        <form id="new-vehicle" class="inset" hidden>
+          <div class="fields">
+            <label class="all">Name<input name="name" required maxlength="120" placeholder="For example: white van"></label>
+            <label>Inside length, mm<input name="l" type="number" min="1" max="100000" step="1" required></label>
+            <label>Inside width, mm<input name="w" type="number" min="1" max="100000" step="1" required></label>
+            <label>Inside height, mm<input name="h" type="number" min="1" max="100000" step="1" required></label>
+            <label class="all">How much it can carry, kg<input name="kg" type="number" min="0.001" max="100000" step="0.001" required></label>
+          </div>
+          <div class="row"><button class="primary" type="submit">Add vehicle</button><button id="vehicle-cancel" type="button">Cancel</button></div>
+        </form>
+        <p id="vehicle-status" role="status"></p>
+        <form id="delivery">
+          <h2>2. What do you deliver?</h2>
+          <h3>Orders that are packed</h3>
+          <ul id="plans"></ul>
+          <p id="not-packed" class="quiet"></p>
+          <h3>Or enter how many boxes there are</h3>
+          <p class="quiet">Boxes with the same order name travel together. The weight is for one box with its contents. If you leave it empty, the box counts as full.</p>
+          <ul id="typed"></ul>
+          <button id="typed-add" type="button">+ Add boxes</button>
+          <p id="total" class="note"></p>
+          <details>
+            <summary>More options</summary>
+            <label class="check"><input id="stops" type="checkbox">Deliver to more than one address</label>
+            <label class="check"><input id="one-trip" type="checkbox">One trip only</label>
+            <label class="field">Distance per trip, km (for the cost)<input id="distance" type="number" min="0" max="100000" step="1" value="50" required></label>
+            <p class="quiet"><a href="products.html#vehicles">Change your vehicles</a></p>
+          </details>
+          <button id="load" class="primary" type="submit">Arrange the boxes</button>
+        </form>
+        <p id="load-status" role="status"></p>
+        <label id="saved-row" class="field" hidden>Earlier loads<select id="saved"></select></label>
+      </section>
+      <div id="result-panel" hidden>
+        <p id="no-result" class="quiet">Nothing is arranged yet. Choose the orders first.</p>
+        <section id="result" hidden>
+          <h2 id="load-title"></h2>
+          <p id="load-verdict"></p>
+          <div id="left-row" class="notice bad" hidden>
+            <p id="left-text"></p>
+            <ul id="left-list"></ul>
+            <button id="without" type="button">Continue without them</button>
+          </div>
+          <div id="load-tiles" class="tiles"></div>
+          <p id="load-facts" class="note"></p>
+          <p id="load-next" class="next"><a id="guide-link" class="button primary">Loading instructions</a> <button id="ship" type="button">Complete shipment</button></p>
+          <p id="ship-status" role="status"></p>
+          <details>
+            <summary>Estimated cost: <strong id="cost-total"></strong></summary>
+            <div class="scroll" tabindex="0"><table id="costs"></table></div>
+            <p class="quiet">Based on the prices you entered. <a href="analytics.html">Compare with simpler ways of packing</a></p>
+          </details>
+          <details>
+            <summary>Exact positions</summary>
+            <ol id="items"></ol>
+          </details>
+          <details class="explain">
+            <summary>Technical details</summary>
+            <p>All boxes of one order travel in the same trip. Boxes for the last stop go in first. When a box goes in, nothing may stand between it and the rear door. A separate program then checks walls, overlap, support, weight, stacking and stop order.</p>
+            <p>What a box can carry is calculated with the short McKee formula for common single-wall board (32 ECT, 4 mm), divided by 5 for safety, or by 10 when something fragile is inside. These are assumptions, not measurements of your boxes. You can enter a limit of your own under Boxes.</p>
+            <p>A tall box is reported when a push of 0.8 of its weight forwards, or 0.5 sideways, could tip it. This is not a safety certificate: strap the load, and check the axle loads yourself.</p>
+            <p id="checks-title"></p>
+            <ul id="checks"></ul>
+          </details>
+        </section>
+      </div>
+      <section id="prices-panel" hidden>
+        <h2>Cost settings</h2>
+        <p>Used for every cost estimate. Box prices are under <a href="products.html#boxes">Boxes</a>, vehicle prices under <a href="products.html#vehicles">Vehicles</a>.</p>
+          <form id="prices">
+            <div class="grid">
+              <label>Filler, cents per litre<input name="filler_cents_per_litre" type="number" min="0" max="10000" step="0.1" required></label>
+              <label>Handling, cents per box<input name="handling_cents_per_box" type="number" min="0" step="1" required></label>
+              <label>Handling, cents per item<input name="handling_cents_per_item" type="number" min="0" step="1" required></label>
+            </div>
+            <button type="submit">Save prices</button>
+          </form>
+          <p id="prices-status" role="status"></p>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

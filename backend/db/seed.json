@@ -1,0 +1,30 @@
+{
+  "products": [
+    {"id": "book", "name": "Hardcover book", "size_mm": [240, 160, 50], "weight_g": 900, "color": "#3b6ea8", "shape": "book"},
+    {"id": "mug", "name": "Boxed mug", "size_mm": [120, 100, 100], "weight_g": 400, "fragile": true, "color": "#d9822b", "shape": "mug"},
+    {"id": "lamp", "name": "Desk lamp", "size_mm": [160, 140, 200], "weight_g": 1200, "keep_upright": true, "color": "#4c9a6a", "shape": "lamp"},
+    {"id": "cable", "name": "Cable kit", "size_mm": [120, 80, 50], "weight_g": 250, "color": "#8a5fb0", "shape": "bag"}
+  ],
+  "boxes": [
+    {"id": "box_s", "name": "Small box", "inner_mm": [250, 200, 150], "outer_mm": [258, 208, 158], "tare_g": 180, "max_load_g": 5000, "price_cents": 90, "stock": 100},
+    {"id": "box_m", "name": "Medium box", "inner_mm": [400, 300, 250], "outer_mm": [408, 308, 258], "tare_g": 350, "max_load_g": 12000, "price_cents": 160, "stock": 100},
+    {"id": "box_l", "name": "Large box", "inner_mm": [600, 400, 400], "outer_mm": [610, 410, 410], "tare_g": 700, "max_load_g": 20000, "price_cents": 290, "stock": 50}
+  ],
+  "vehicles": [
+    {"id": "van", "name": "Delivery van", "inner_mm": [2600, 1600, 1500], "max_load_g": 900000, "fixed_cents": 6000, "cents_per_km": 45}
+  ],
+  "plans": [
+    {"id": "sample", "method": "sample", "boxes": [{"box_type_id": "box_m", "placements": [
+      {"item_id": "book#1", "position_mm": [0, 0, 0], "size_mm": [240, 160, 50], "orientation": "lwh", "step": 1},
+      {"item_id": "book#2", "position_mm": [0, 0, 50], "size_mm": [240, 160, 50], "orientation": "lwh", "step": 2},
+      {"item_id": "lamp#1", "position_mm": [240, 0, 0], "size_mm": [160, 140, 200], "orientation": "lwh", "step": 3},
+      {"item_id": "cable#1", "position_mm": [0, 160, 0], "size_mm": [120, 80, 50], "orientation": "lwh", "step": 4},
+      {"item_id": "mug#1", "position_mm": [0, 0, 100], "size_mm": [120, 100, 100], "orientation": "lwh", "step": 5}
+    ]}]}
+  ],
+  "orders": [
+    {"id": "sample_desk", "name": "Desk set", "sample": true, "lines": [{"product_id": "book", "quantity": 2}, {"product_id": "mug", "quantity": 2}, {"product_id": "lamp", "quantity": 1}, {"product_id": "cable", "quantity": 1}]},
+    {"id": "sample_books", "name": "Class books", "sample": true, "lines": [{"product_id": "book", "quantity": 8}]},
+    {"id": "sample_mixed", "name": "Mixed twenty", "sample": true, "lines": [{"product_id": "book", "quantity": 8}, {"product_id": "lamp", "quantity": 2}, {"product_id": "mug", "quantity": 6}, {"product_id": "cable", "quantity": 4}]}
+  ]
+}

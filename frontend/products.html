@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products, boxes, vehicles and orders | PackVision</title>
+  <meta name="description" content="Enter your own products, shipping boxes and vehicles with their sizes and weights, then make orders to pack. Sizes can be measured from a photo.">
+  <link rel="canonical" href="https://packvision.onrender.com/products.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PackVision">
+  <meta property="og:title" content="Products, boxes, vehicles and orders | PackVision">
+  <meta property="og:description" content="Enter your own products, shipping boxes and vehicles with their sizes and weights, then make orders to pack. Sizes can be measured from a photo.">
+  <meta property="og:url" content="https://packvision.onrender.com/products.html">
+  <meta property="og:image" content="https://packvision.onrender.com/img/packvision.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A packed box shown in 3D in PackVision">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231557d0'/%3E%3Cpath d='M12 5l6 3.4v7L12 19l-6-3.6v-7zM6 8.4l6 3.4 6-3.4M12 11.8V19' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b2447">
+  <link rel="preload" href="vendor/manrope/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="importmap">{"imports": {"three": "./vendor/three/three.module.js"}}</script>
+  <link rel="modulepreload" href="js/account.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/boxes.js">
+  <link rel="modulepreload" href="js/common.js">
+  <link rel="modulepreload" href="js/demo-stages.js">
+  <link rel="modulepreload" href="js/device-copy.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="js/measure.js">
+  <link rel="modulepreload" href="js/order-state.js">
+  <link rel="modulepreload" href="js/order.js">
+  <link rel="modulepreload" href="js/product-form.js">
+  <link rel="modulepreload" href="js/records.js">
+  <link rel="modulepreload" href="js/shape-names.js">
+  <link rel="modulepreload" href="js/shell.js">
+  <link rel="modulepreload" href="js/tabs.js">
+  <link rel="modulepreload" href="js/viewer.js">
+  <script type="module" src="js/products.js"></script>
+</head>
+<body data-page="products">
+  <div id="shell">
+    <header class="sidebar"><a class="brand" href="index.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>PackVision</a></header>
+    <div class="bar"><div class="title"><h1>Orders</h1><p>Choose what has to be packed and how many of each.</p></div><div class="journey"><p class="journey-order">Loading…</p><ol><li><a><span class="dot">1</span></a></li></ol></div></div>
+  </div>
+  <main class="page">
+    <div class="tabs"><button data-panel="products-panel">Products</button><button data-panel="boxes-panel">Boxes</button><button data-panel="vehicles-panel">Vehicles</button><button data-panel="orders-panel">Orders</button></div>
+    <div id="orders-panel" class="split">
+      <section class="card">
+        <div class="head"><h2>Orders</h2><button id="new-order" type="button" class="primary">New order</button></div>
+        <div id="order-list"></div>
+      </section>
+      <section class="card"><div id="order-editor"></div></section>
+    </div>
+    <div id="products-panel" class="split" hidden>
+      <section class="card">
+        <h2>Products</h2>
+        <p id="product-empty" class="empty" hidden>No products yet. Fill in the form to add your first one.</p>
+        <div class="scroll" tabindex="0"><table id="product-table" class="records"></table></div>
+      </section>
+      <section class="card">
+        <h2 id="product-title">New product</h2>
+        <form id="product-form">
+          <div class="product-fields"></div>
+          <div class="row"><button id="product-save" class="primary" type="submit">Add product</button><button id="product-new" type="button" hidden>New product</button><button id="product-delete" type="button" class="danger" hidden>Delete product</button></div>
+        </form>
+        <p id="product-status" role="status"></p>
+      </section>
+    </div>
+    <div id="boxes-panel" class="split" hidden>
+      <section class="card">
+        <h2>Boxes you own</h2>
+        <p class="quiet">The number in stock goes down when a shipment is completed. Set it to 0 to stop using a box.</p>
+        <p id="box-empty" class="empty" hidden>No boxes yet. Start from a standard size in the form, or <a href="packing.html">let an order show you which box you need</a>.</p>
+        <div class="scroll" tabindex="0"><table id="box-table" class="records"></table></div>
+      </section>
+      <section class="card">
+        <h2 id="box-title">New box</h2>
+        <form id="box-form">
+          <div class="fields">
+            <label class="all">Start from a standard size<select name="standard"></select></label>
+            <label class="two">Box name<input name="name" required maxlength="120"></label>
+            <label>Box code<input name="code" maxlength="60" placeholder="Optional"></label>
+            <label>Inside length, mm<input name="il" type="number" min="1" max="100000" step="1" required></label>
+            <label>Inside width, mm<input name="iw" type="number" min="1" max="100000" step="1" required></label>
+            <label>Inside height, mm<input name="ih" type="number" min="1" max="100000" step="1" required></label>
+            <label>How many you have<input name="stock" type="number" min="0" max="100000" step="1" required></label>
+            <label>Price per box<input name="price" type="number" min="0" max="100000" step="0.01" required></label>
+            <label>Can hold, kg<input name="load" type="number" min="0.001" max="100000" step="0.001" required></label>
+            <details class="all">
+              <summary>More details</summary>
+              <div class="fields">
+                <p class="quiet all">Filled in with estimates from the inside size. Measure your box for exact loading.</p>
+                <label>Outside length, mm<input name="ol" type="number" min="1" max="100000" step="1" required></label>
+                <label>Outside width, mm<input name="ow" type="number" min="1" max="100000" step="1" required></label>
+                <label>Outside height, mm<input name="oh" type="number" min="1" max="100000" step="1" required></label>
+                <label>Empty weight, g<input name="tare" type="number" min="0" max="1000000" step="1" required></label>
+                <label class="two">Weight allowed on top, kg<input name="top_kg" type="number" min="0" max="100000" step="0.1" placeholder="Calculated"></label>
+              </div>
+            </details>
+          </div>
+          <div class="row"><button id="box-save" class="primary" type="submit">Add box</button><button id="box-new" type="button" hidden>New box</button><button id="box-delete" type="button" class="danger" hidden>Delete box</button></div>
+        </form>
+        <p id="box-status" role="status"></p>
+      </section>
+    </div>
+    <div id="vehicles-panel" class="split" hidden>
+      <section class="card">
+        <h2>Vehicles and containers</h2>
+        <p id="vehicle-empty" class="empty" hidden>No vehicles yet. Fill in the form to add your first one.</p>
+        <div class="scroll" tabindex="0"><table id="vehicle-table" class="records"></table></div>
+      </section>
+      <section class="card">
+        <h2 id="vehicle-title">New vehicle</h2>
+        <form id="vehicle-form">
+          <div class="fields">
+            <label class="all">Start from a common container<select name="template"></select></label>
+            <label class="all">Name<input name="name" required maxlength="120"></label>
+            <label>Inside length, mm<input name="l" type="number" min="1" max="100000" step="1" required></label>
+            <label>Inside width, mm<input name="w" type="number" min="1" max="100000" step="1" required></label>
+            <label>Inside height, mm<input name="h" type="number" min="1" max="100000" step="1" required></label>
+            <label>Can carry, kg<input name="kg" type="number" min="0.001" max="100000" step="0.001" required></label>
+            <details class="all">
+              <summary>More details</summary>
+              <div class="fields">
+                <label>Plate or number<input name="code" maxlength="60" placeholder="Optional"></label>
+                <label>Cost per trip<input name="fixed" type="number" min="0" max="1000000" step="0.01" value="0" required></label>
+                <label>Cost per km<input name="per_km" type="number" min="0" max="100000" step="0.01" value="0" required></label>
+                <label class="two">Load no higher than, mm<input name="max_height" type="number" min="1" max="100000" step="1" placeholder="Up to the roof"></label>
+                <label class="check all"><input name="stacking" type="checkbox" checked>Boxes may be stacked</label>
+              </div>
+            </details>
+          </div>
+          <div class="row"><button id="vehicle-save" class="primary" type="submit">Add vehicle</button><button id="vehicle-new" type="button" hidden>New vehicle</button><button id="vehicle-delete" type="button" class="danger" hidden>Delete vehicle</button></div>
+        </form>
+        <p id="vehicle-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D box packing calculator: which box fits an order | PackVision</title>
+  <meta name="description" content="See which of your shipping boxes fit an order, what they cost and where every item goes, step by step in 3D. Fragile and upright items are respected.">
+  <link rel="canonical" href="https://packvision.onrender.com/packing.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PackVision">
+  <meta property="og:title" content="3D box packing calculator: which box fits an order | PackVision">
+  <meta property="og:description" content="See which of your shipping boxes fit an order, what they cost and where every item goes, step by step in 3D. Fragile and upright items are respected.">
+  <meta property="og:url" content="https://packvision.onrender.com/packing.html">
+  <meta property="og:image" content="https://packvision.onrender.com/img/packvision.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A packed box shown in 3D in PackVision">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231557d0'/%3E%3Cpath d='M12 5l6 3.4v7L12 19l-6-3.6v-7zM6 8.4l6 3.4 6-3.4M12 11.8V19' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b2447">
+  <link rel="preload" href="vendor/manrope/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="importmap">{"imports": {"three": "./vendor/three/three.module.js"}}</script>
+  <link rel="modulepreload" href="js/account.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/box-counts.js">
+  <link rel="modulepreload" href="js/boxes.js">
+  <link rel="modulepreload" href="js/common.js">
+  <link rel="modulepreload" href="js/demo-stages.js">
+  <link rel="modulepreload" href="js/device-copy.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="js/measure.js">
+  <link rel="modulepreload" href="js/order-state.js">
+  <link rel="modulepreload" href="js/order.js">
+  <link rel="modulepreload" href="js/plan.js">
+  <link rel="modulepreload" href="js/product-form.js">
+  <link rel="modulepreload" href="js/shape-names.js">
+  <link rel="modulepreload" href="js/shell.js">
+  <link rel="modulepreload" href="js/step-state.js">
+  <link rel="modulepreload" href="js/steps.js">
+  <link rel="modulepreload" href="js/viewer.js">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="packing">
+  <div id="shell">
+    <header class="sidebar"><a class="brand" href="index.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>PackVision</a></header>
+    <div class="bar"><div class="title"><h1>Pack</h1><p>Find the right box for an order and see where everything goes.</p></div><div class="journey"><p class="journey-order">Loading…</p><ol><li><a><span class="dot">1</span></a></li></ol></div></div>
+  </div>
+  <main class="work three-columns">
+    <aside class="side left">
+      <section>
+        <div id="order-editor"></div>
+      </section>
+    </aside>
+    <section class="stage bare" aria-label="3D packing view">
+      <div class="view">
+        <div id="viewer"></div>
+        <p id="viewer-error" class="error" hidden></p>
+        <p id="viewer-empty" hidden></p>
+      </div>
+      <div id="stage-controls" hidden>
+        <div id="box-tabs" class="row" role="group" aria-label="Boxes in this plan"></div>
+        <div id="steps">
+          <button id="step-reset" type="button">Reset</button>
+          <button id="step-back" type="button">Previous step</button>
+          <button id="step-play" type="button">Play</button>
+          <button id="step-next" type="button">Next step</button>
+          <input id="step-slider" type="range" min="0" step="1" aria-label="Loading step">
+          <p id="step-text" role="status"></p>
+          <p id="step-key"><span class="for-mouse">Drag to turn, scroll to zoom, click an item to find it.</span><span class="for-touch">Swipe sideways to turn, pinch to zoom, tap an item to find it.</span></p>
+        </div>
+        <p id="inspect" class="inspect" role="status" hidden></p>
+      </div>
+    </section>
+    <aside class="side right">
+      <section>
+        <p id="need-boxes" class="notice unsure" hidden>You have not added any boxes yet. <a href="products.html#boxes">Add the boxes you own</a>, or see which common box suits this order:</p>
+        <button id="standard" type="button" class="wide-button">Recommend a standard box</button>
+        <p id="standard-status" role="status"></p>
+      </section>
+      <section id="no-result"><h2>Your result</h2><p class="quiet"><strong>Recommend a standard box</strong> shows which common delivery box suits the order. <strong>Pack with my boxes</strong> makes the best use of the boxes you own.</p></section>
+      <section id="result" hidden>
+        <p id="plan-outdated" class="notice bad" hidden>The order has changed since this plan was made. Press “Pack with my boxes” to update it.</p>
+        <p id="plan-prices" class="notice unsure" hidden>Your boxes or prices have changed since. Pack again to see whether another box is now cheaper.</p>
+        <p id="plan-status"></p>
+        <h2 id="plan-title">Plan</h2>
+        <p id="plan-why" class="note"></p>
+        <ul id="shortage" class="bad"></ul>
+        <ul id="box-list" class="rows" hidden></ul>
+        <div id="facts" class="tiles"></div>
+        <p id="next-links" class="next" hidden><a id="guide-link" class="button primary">Packing instructions</a> <a href="transport.html" class="button">Load a vehicle</a></p>
+        <p id="add-standard" class="next" hidden><button id="own-it" type="button" class="primary">Add to my boxes</button></p>
+        <details id="options-row" open>
+          <summary>Boxes compared</summary>
+          <div class="scroll" tabindex="0"><table id="options"></table></div>
+        </details>
+        <details>
+          <summary>Exact positions</summary>
+          <ol id="items"></ol>
+        </details>
+        <details class="explain">
+          <summary>Technical details</summary>
+          <p id="plan-note"></p>
+          <p id="space-math"></p>
+          <p>A fast method finds a plan. For orders of up to 12 items, an exact solver (OR-Tools CP-SAT) then looks for a cheaper box or proves that none can work. A separate program checks every plan against the order.</p>
+          <p id="checks-title">Independent checks</p>
+          <ul id="checks"></ul>
+        </details>
+      </section>
+      <section id="needed" hidden>
+        <h2>Boxes needed</h2>
+        <p class="quiet">All packed orders that are not shipped yet. Sizes are inside sizes.</p>
+        <div class="scroll" tabindex="0"><table id="needed-table"></table></div>
+        <p><a href="transport.html">Load these in a vehicle</a></p>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PackVision: exact solver benchmark</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231557d0'/%3E%3Cpath d='M12 5l6 3.4v7L12 19l-6-3.6v-7zM6 8.4l6 3.4 6-3.4M12 11.8V19' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b2447">
+  <link rel="preload" href="vendor/manrope/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script defer src="vendor/chartjs/chart.umd.min.js"></script>
+  <script type="module" src="js/shell.js"></script>
+  <script type="module" src="js/benchmarks.js"></script>
+</head>
+<body data-page="analytics">
+  <div id="shell"></div>
+    <nav class="subnav" aria-label="Analytics"><a href="analytics.html">Method comparison</a><a href="benchmarks.html" aria-current="page">Exact solver benchmark</a></nav>
+  <main class="page">
+    <section class="card">
+      <h2>How far can the exact solver go on this computer?</h2>
+      <p>Each case gives the same items and five boxes to CP-SAT and to the fast heuristic. Both look for the cheapest box that holds everything.</p>
+      <div class="row">
+        <button id="run-full" class="primary" type="button">Run full benchmark</button>
+        <button id="run-quick" type="button">Run quick test</button>
+        <button id="stop" type="button" hidden>Stop</button>
+      </div>
+      <p id="run-status" role="status">The full benchmark has 120 cases of up to about 10 seconds. Packing still works meanwhile, but it can affect the times.</p>
+      <label id="saved-row" hidden>Saved results <select id="saved"></select></label>
+    </section>
+    <div id="report" hidden>
+      <section class="card">
+        <p id="headline"></p>
+        <p id="facts" class="quiet"></p>
+      </section>
+      <section class="card">
+        <h2>Solve time by order size</h2>
+        <p>Lines join the median times. Dots are single cases. Each gridline up is ten times slower.</p>
+        <div class="chart"><canvas id="time-chart" role="img" aria-label="Solve time by order size. The values are in the table below."></canvas></div>
+      </section>
+      <section class="card">
+        <h2>What CP-SAT could prove</h2>
+        <p>“Proven” means the cheapest box was proven, or no box can hold the order. “Feasible only” means it found a box but could not rule out a cheaper one.</p>
+        <div class="chart"><canvas id="outcome-chart" role="img" aria-label="CP-SAT outcomes by order size. The values are in the table below."></canvas></div>
+      </section>
+      <section class="card">
+        <h2>Who found the cheaper box?</h2>
+        <p>Cases where neither method found a box are left out.</p>
+        <div class="chart"><canvas id="price-chart" role="img" aria-label="Price comparison by order size. The values are in the table below."></canvas></div>
+      </section>
+      <section class="card">
+        <h2>Results by order size</h2>
+        <div class="scroll" tabindex="0"><table id="size-table"></table></div>
+        <p>Peak memory is the highest of any case and includes Python and its libraries.</p>
+      </section>
+      <section class="card">
+        <details>
+          <summary>Every case</summary>
+          <p>Solver status: OPTIMAL means it completed the search for a layout, INFEASIBLE means it proved there is none, and UNKNOWN means time ran out.</p>
+          <div class="scroll" tabindex="0"><table id="case-table"></table></div>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

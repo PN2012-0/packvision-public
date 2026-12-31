@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check a packed box | PackVision</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231557d0'/%3E%3Cpath d='M12 5l6 3.4v7L12 19l-6-3.6v-7zM6 8.4l6 3.4 6-3.4M12 11.8V19' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b2447">
+  <link rel="preload" href="vendor/manrope/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="importmap">{"imports": {"three": "./vendor/three/three.module.js"}}</script>
+  <link rel="modulepreload" href="js/account.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/common.js">
+  <link rel="modulepreload" href="js/demo-stages.js">
+  <link rel="modulepreload" href="js/device-copy.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="js/measure.js">
+  <link rel="modulepreload" href="js/order-state.js">
+  <link rel="modulepreload" href="js/order.js">
+  <link rel="modulepreload" href="js/product-form.js">
+  <link rel="modulepreload" href="js/recovery-state.js">
+  <link rel="modulepreload" href="js/scan.js">
+  <link rel="modulepreload" href="js/shape-names.js">
+  <link rel="modulepreload" href="js/shell.js">
+  <link rel="modulepreload" href="js/step-state.js">
+  <link rel="modulepreload" href="js/steps.js">
+  <link rel="modulepreload" href="js/tabs.js">
+  <link rel="modulepreload" href="js/viewer.js">
+  <script type="module" src="js/check.js"></script>
+</head>
+<body data-page="scan">
+  <div id="shell">
+    <header class="sidebar"><a class="brand" href="index.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>PackVision</a></header>
+    <div class="bar"><div class="title"><h1>Check a packed box</h1><p>Optional: compare a photo of the open box with the plan.</p></div><div class="journey"><p class="journey-order">Loading…</p><ol><li><a><span class="dot">1</span></a></li></ol></div></div>
+  </div>
+  <main class="work">
+    <section class="stage" aria-label="3D view of the box">
+      <div class="view">
+        <div id="viewer"></div>
+        <p id="viewer-error" class="error" hidden></p>
+        <p id="viewer-empty" hidden></p>
+      </div>
+      <div id="stage-controls" hidden>
+        <div id="views" class="row" role="group" aria-label="What to show">
+          <button type="button" data-view="plan">Original plan</button>
+          <button type="button" data-view="scan">Seen in the photo</button>
+          <button type="button" data-view="revised">New plan</button>
+          <button type="button" data-view="moves">Correction steps</button>
+        </div>
+        <div id="steps" hidden>
+          <button id="step-reset" type="button">Reset</button>
+          <button id="step-back" type="button">Previous step</button>
+          <button id="step-play" type="button">Play</button>
+          <button id="step-next" type="button">Next step</button>
+          <input id="step-slider" type="range" min="0" step="1" aria-label="Correction step">
+          <p id="step-text" role="status"></p>
+        </div>
+        <p id="view-key" class="quiet"></p>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="tabs"><button data-panel="order-panel">1. Order</button><button data-panel="setup-panel">2. Labels</button><button data-panel="scan-panel">3. Check</button><button data-panel="recover-panel">4. Correct</button></div>
+      <p id="work-note" role="status"></p>
+      <div id="order-panel">
+        <section>
+          <h2>Choose the order</h2>
+          <div id="order-editor"></div>
+        </section>
+        <section id="plan-section" hidden>
+          <label class="field">Packing plan of this order<select id="plans"></select></label>
+          <p id="plan-old" class="notice unsure" hidden>The order, or a product or box in it, changed after this plan was made. Use it only if the real box was packed from it.</p>
+          <p class="next"><button id="to-scan" type="button" class="primary">Next: check this box</button></p>
+        </section>
+      </div>
+      <div id="setup-panel" hidden>
+        <section>
+          <h2>Labels</h2>
+          <p>Print the labels at 100% scale. The sheet explains where each one goes.</p>
+          <p><a id="labels" class="button" target="_blank" rel="noopener">Open the label sheet</a></p>
+        </section>
+        <section>
+          <h2>Camera</h2>
+          <form id="setup">
+            <div class="grid">
+              <label>Marker size, mm<input name="marker_mm" type="number" min="20" max="100" required></label>
+              <label>Marker middle outside the corner, mm<input name="corner_gap_mm" type="number" min="10" max="300" required></label>
+              <label>Camera above rim, mm<input name="camera_height_mm" type="number" min="200" max="5000" placeholder="Not measured"></label>
+              <label>Allowed offset, mm<input name="tolerance_mm" type="number" min="5" max="100" required></label>
+            </div>
+            <p class="quiet">Measuring the camera height makes positions much more exact.</p>
+            <details>
+              <summary>Marker numbers</summary>
+              <div id="marker-list" class="grid"></div>
+            </details>
+            <button type="submit">Save setup</button>
+          </form>
+          <p id="setup-status" role="status"></p>
+        </section>
+        <section>
+          <h2>Test a marker</h2>
+          <p>Choose any photo to see which printed markers can be read. Nothing is saved.</p>
+          <video id="test-video" muted playsinline hidden></video>
+          <div class="row">
+            <label class="button">Choose a test photo<input id="test-photo" type="file" accept="image/*"></label>
+            <button id="test-camera" type="button">Start camera</button>
+            <button id="test-capture" type="button" hidden>Read markers</button>
+          </div>
+          <p id="markers" role="status"></p>
+        </section>
+      </div>
+      <div id="scan-panel" hidden>
+        <section>
+          <h2>Check each layer</h2>
+          <div id="box-tabs" class="row" role="group" aria-label="Boxes in this plan"></div>
+          <p>Pack one layer, then take a photo from straight above. Start with the lowest layer.</p>
+          <div id="layers" class="row" role="group" aria-label="Layers"></div>
+          <p id="layer-items" class="quiet"></p>
+          <video id="video" muted playsinline hidden></video>
+          <div class="row">
+            <label class="button primary">Choose photo<input id="photo" type="file" accept="image/*"></label>
+            <button id="camera" type="button">Start camera</button>
+            <button id="capture" type="button" hidden>Take photo</button>
+          </div>
+          <div id="simulator" class="inset">
+            <h3>Try it without a camera</h3>
+            <p class="quiet">Draws a photo of this layer on the computer and checks it like a real one.</p>
+            <div id="changes"></div>
+            <div class="row">
+              <button id="add-change" type="button">Add a mistake</button>
+              <button id="simulate" type="button">Practice photo</button>
+            </div>
+          </div>
+          <p id="scan-status" role="status"></p>
+        </section>
+        <section>
+          <h2>Result</h2>
+          <p id="verdict" role="status"></p>
+          <p id="verdict-facts" class="quiet"></p>
+          <p id="to-recover-row" class="next" hidden><button id="to-recover" type="button" class="primary">How do I correct it?</button></p>
+          <p id="next-links" class="next" hidden><a class="button primary" href="transport.html">Load a vehicle</a></p>
+          <ul id="warnings"></ul>
+          <ul id="scan-items"></ul>
+          <figure id="picture" hidden><img id="picture-image" alt="The photo that was checked"><figcaption id="picture-text" class="quiet"></figcaption></figure>
+          <button id="clear" type="button" hidden>Delete this box’s photo checks</button>
+          <details class="explain">
+            <summary>Technical details</summary>
+            <p><strong>Markers.</strong> Each label has a printed ArUco pattern with its own number. OpenCV finds its four corners in the photo.</p>
+            <p><strong>Position.</strong> Four markers at the box corners show where the camera is. An item’s place is where the line from the camera through its label meets the item’s planned height.</p>
+            <p><strong>Doubt.</strong> One photo cannot measure height, so every position has an error margin. An item that could be hidden is “not visible”, never “missing”.</p>
+          </details>
+        </section>
+      </div>
+      <div id="recover-panel" hidden>
+        <section id="recovery">
+          <h2>How to correct it</h2>
+          <p>PackVision keeps correct items where they are and moves as few as it can.</p>
+          <details>
+            <summary>Items that must stay, or are lost</summary>
+            <div id="limits"></div>
+          </details>
+          <button id="recover" class="primary" type="button">Show the steps</button>
+          <p id="recovery-status" role="status"></p>
+          <div id="recovery-result" hidden>
+            <p id="recovery-notes" class="note"></p>
+            <ol id="items"></ol>
+            <p class="next"><button id="continue" type="button" class="primary">Check the new plan</button></p>
+            <details>
+              <summary>Independent checks of the new plan</summary>
+              <ul id="checks"></ul>
+            </details>
+          </div>
+          <details class="explain">
+            <summary>Technical details</summary>
+            <p>PackVision tries taking out no items, then one, then two, and so on. For each choice it packs the rest around what stays. The first arrangement that passes all independent checks is shown. It says “fewest” only if every smaller choice was ruled out.</p>
+          </details>
+        </section>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

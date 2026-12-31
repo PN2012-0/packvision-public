@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PackVision: free box packing and truck loading planner</title>
+  <meta name="description" content="Find the right box for every order and see in 3D where each item goes. Then plan how the boxes fit in your van or truck. Free, no sign-in needed.">
+  <link rel="canonical" href="https://packvision.onrender.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PackVision">
+  <meta property="og:title" content="PackVision: free box packing and truck loading planner">
+  <meta property="og:description" content="Find the right box for every order and see in 3D where each item goes. Then plan how the boxes fit in your van or truck. Free, no sign-in needed.">
+  <meta property="og:url" content="https://packvision.onrender.com/">
+  <meta property="og:image" content="https://packvision.onrender.com/img/packvision.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A packed box shown in 3D in PackVision">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "name": "PackVision", "url": "https://packvision.onrender.com/"},
+    {"@type": "WebApplication", "name": "PackVision", "url": "https://packvision.onrender.com/", "description": "Find the right box for every order and see in 3D where each item goes. Then plan how the boxes fit in your van or truck. Free, no sign-in needed.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any, in a web browser", "browserRequirements": "Requires JavaScript", "image": "https://packvision.onrender.com/img/packvision.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+  ]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231557d0'/%3E%3Cpath d='M12 5l6 3.4v7L12 19l-6-3.6v-7zM6 8.4l6 3.4 6-3.4M12 11.8V19' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b2447">
+  <link rel="preload" href="vendor/manrope/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="modulepreload" href="js/account.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/common.js">
+  <link rel="modulepreload" href="js/demo-stages.js">
+  <link rel="modulepreload" href="js/device-copy.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="js/shell.js">
+  <script type="module" src="js/dashboard.js"></script>
+</head>
+<body data-page="dashboard">
+  <div id="shell">
+    <header class="sidebar"><a class="brand" href="index.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>PackVision</a></header>
+    <div class="bar"><div class="title"><h1>Home</h1><p>What to do next, and how your packing is going.</p></div></div>
+  </div>
+  <main class="page">
+    <section id="setup" class="card">
+      <div class="head"><h2>Set up your business</h2><button id="example" type="button">See an example first</button></div>
+      <p class="quiet">Do this once. After that you only add orders.</p>
+      <ol id="setup-steps" class="flow">
+        <li><a href="products.html#products"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8zM8 8v.5"/></svg><strong>1. Products</strong><span>What do you sell? Add each product with its size and weight.</span><span class="state ">To do</span></a></li>
+        <li><a href="products.html#boxes"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 13h7v7H4zM13 13h7v7h-7zM8.500 4h7v7h-7z"/></svg><strong>2. Boxes</strong><span>Which boxes do you have? Add each size and how many.</span><span class="state ">To do</span></a></li>
+        <li><a href="products.html#vehicles"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><strong>3. Vehicle</strong><span>What do you deliver with? Add its inside size and weight limit.</span><span class="state ">To do</span></a></li>
+      </ol>
+    </section>
+    <section class="card">
+      <div class="head"><h2 id="flow-order">From order to shipment</h2><button id="new-shipment" type="button" class="primary">New order</button></div>
+      <ol id="flow" class="flow">
+        <li><a href="products.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg><strong>1. Order</strong><span>Choose the products and how many of each.</span></a></li>
+        <li><a href="packing.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><strong>2. Pack</strong><span>Find the right boxes and follow the packing steps.</span></a></li>
+        <li><a href="transport.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><strong>3. Load</strong><span>Arrange the boxes in your vehicle, layer by layer.</span></a></li>
+        <li><a href="transport.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><strong>4. Ship</strong><span>Complete the shipment and update your stock.</span></a></li>
+      </ol>
+      <p id="dashboard-status" role="status"></p>
+    </section>
+    <section id="attention" class="card" hidden><h2>Needs attention</h2><ul id="attention-list"></ul></section>
+    <section class="card">
+      <h2>Completed shipments</h2>
+      <p id="no-shipments" class="empty">Your figures appear here after the first completed shipment.</p>
+      <div id="business" hidden>
+        <div id="numbers"></div>
+        <p id="saving" class="note"></p>
+      </div>
+    </section>
+    <div class="columns">
+      <section class="card">
+        <h2>Recent shipments</h2>
+        <p id="no-recent" class="quiet">None yet.</p>
+        <ul id="recent" class="rows"></ul>
+      </section>
+      <section class="card">
+        <h2>Recently packed</h2>
+        <p id="no-packed" class="quiet">None yet.</p>
+        <ul id="packed" class="rows"></ul>
+      </section>
+    </div>
+    <section class="card about public">
+      <h2>Plan how to pack boxes and load your vehicle</h2>
+      <p>PackVision is a free planner for any business that packs and delivers its own orders. You enter what you sell, the boxes you have and the vehicles you use. It works out the rest and shows it in 3D.</p>
+      <h3>What you can do</h3>
+      <ul>
+        <li><a href="packing.html">Find the right box for an order</a>. PackVision compares your boxes, splits large orders over several boxes and respects fragile and upright items.</li>
+        <li>Follow the packing steps. Every plan is checked separately for size, weight, overlap and support before you see it.</li>
+        <li><a href="transport.html">Plan a truck, van or container load</a> by stop and weight limit, with heavy and large boxes low and orders kept together.</li>
+        <li><a href="analytics.html">Compare the costs</a> with simpler ways of packing, using your own prices.</li>
+      </ul>
+      <h3>Which products can I pack?</h3>
+      <p>Any product with a length, width, height and weight. <a href="products.html#products">Add your own products</a>, or press “Try the demo” in the menu to look around with example data first.</p>
+      <h3>Do I need an account?</h3>
+      <p>No. Without signing in, what you enter is kept in your own browser. Read <a href="privacy.html">what is stored and where</a>.</p>
+    </section>
+  </main>
+</body>
+</html>

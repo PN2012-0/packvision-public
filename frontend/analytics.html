@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare box packing methods and costs | PackVision</title>
+  <meta name="description" content="Compare the estimated box and delivery costs of better packing with simpler ways of packing, using your own prices and orders.">
+  <link rel="canonical" href="https://packvision.onrender.com/analytics.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PackVision">
+  <meta property="og:title" content="Compare box packing methods and costs | PackVision">
+  <meta property="og:description" content="Compare the estimated box and delivery costs of better packing with simpler ways of packing, using your own prices and orders.">
+  <meta property="og:url" content="https://packvision.onrender.com/analytics.html">
+  <meta property="og:image" content="https://packvision.onrender.com/img/packvision.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A packed box shown in 3D in PackVision">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231557d0'/%3E%3Cpath d='M12 5l6 3.4v7L12 19l-6-3.6v-7zM6 8.4l6 3.4 6-3.4M12 11.8V19' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b2447">
+  <link rel="preload" href="vendor/manrope/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="modulepreload" href="js/account.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/common.js">
+  <link rel="modulepreload" href="js/demo-stages.js">
+  <link rel="modulepreload" href="js/device-copy.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="js/order-state.js">
+  <link rel="modulepreload" href="js/prices.js">
+  <link rel="modulepreload" href="js/shell.js">
+  <link rel="modulepreload" href="js/study-math.js">
+  <link rel="modulepreload" href="js/tabs.js">
+  <script defer src="vendor/chartjs/chart.umd.min.js"></script>
+  <script type="module" src="js/analytics.js"></script>
+</head>
+<body data-page="analytics">
+  <div id="shell">
+    <header class="sidebar"><a class="brand" href="index.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>PackVision</a></header>
+    <div class="bar"><div class="title"><h1>Cost comparison</h1><p>See what better packing saves compared with simpler ways of packing.</p></div></div>
+  </div>
+    <nav class="subnav" aria-label="Analytics"><a href="analytics.html" aria-current="page">Method comparison</a><a href="benchmarks.html">Exact solver benchmark</a></nav>
+
+  <main class="page side-form">
+    <div>
+      <section class="card">
+        <h2>Run a comparison</h2>
+        <p class="quiet">All three methods get the same orders, boxes, vehicle, distance and prices.</p>
+      <form id="experiment">
+        <div class="grid">
+          <label class="wide">Name<input name="name" maxlength="120" value="Comparison" required></label>
+          <label class="wide">Orders<select name="order"><option value="">Made-up test orders</option></select></label>
+          <label class="generated">Items per order<input name="sizes" value="4, 8, 16, 30" required></label>
+          <label class="generated">Orders of each kind<input name="repeats" type="number" min="1" max="5" value="2" required></label>
+          <label class="generated">Variation number<input name="seed" type="number" min="0" max="1000000" value="1" required></label>
+          <label>Time limit per order, seconds<input name="time_limit_s" type="number" min="0" max="30" step="0.5" value="3" required></label>
+          <label>Vehicle<select name="vehicle"></select></label>
+          <label>Distance, km<input name="distance_km" type="number" min="0" max="100000" value="50" required></label>
+        </div>
+        <fieldset class="row generated"><legend>Product mix</legend>
+          <label class="check"><input type="checkbox" name="mix" value="mixed" checked>All products</label>
+          <label class="check"><input type="checkbox" name="mix" value="one_product">One product only</label>
+          <label class="check"><input type="checkbox" name="mix" value="bulky" checked>The larger products</label>
+        </fieldset>
+        <div class="row">
+          <button id="run" class="primary" type="submit">Run comparison</button>
+          <button id="stop" type="button" hidden>Stop</button>
+        </div>
+      </form>
+        <p id="run-status" role="status"></p>
+      </section>
+      <section class="card">
+        <h2>Cost settings</h2>
+          <form id="prices">
+            <div class="grid">
+              <label>Filler, cents per litre<input name="filler_cents_per_litre" type="number" min="0" max="10000" step="0.1" required></label>
+              <label>Handling, cents per box<input name="handling_cents_per_box" type="number" min="0" step="1" required></label>
+              <label>Handling, cents per item<input name="handling_cents_per_item" type="number" min="0" step="1" required></label>
+            </div>
+            <button type="submit">Save prices</button>
+          </form>
+          <p id="prices-status" role="status"></p>
+        <p class="quiet">Box prices are under <a href="products.html#boxes">Boxes</a>, vehicle prices under <a href="products.html#vehicles">Vehicles</a>.</p>
+      </section>
+    </div>
+    <div>
+      <section id="saved-row" class="card" hidden>
+        <div class="grid">
+          <label>Saved results<select id="saved"></select></label>
+          <label>Compare with<select id="other"></select></label>
+        </div>
+        <button id="repeat" type="button">Repeat this comparison</button>
+      </section>
+      <p id="no-report" class="card quiet">No comparison yet. Press “Run comparison” to make the first one.</p>
+      <div id="report" hidden>
+        <div class="tabs"><button data-panel="summary-panel">Summary</button><button data-panel="charts-panel">Charts by order size</button><button data-panel="tables-panel">Tables</button><button data-panel="method-panel">Method and limits</button></div>
+        <div id="summary-panel">
+          <section class="card">
+            <p id="headline"></p>
+            <p id="facts" class="quiet"></p>
+            <div class="scroll" tabindex="0"><table id="method-table"></table></div>
+            <p class="quiet"><strong>Measured:</strong> packing time on the computer that runs PackVision. <strong>Calculated</strong> from verified plans: boxes, trips and space. <strong>Estimated</strong> from prices you entered: all costs and savings.</p>
+          </section>
+          <section id="other-section" class="card" hidden>
+            <h2>Compared with an earlier result</h2>
+            <p id="other-note"></p>
+            <div class="scroll" tabindex="0"><table id="other-table"></table></div>
+          </section>
+          <section class="card">
+            <h2>Estimated total cost</h2>
+            <p>All orders together, by type of cost.</p>
+            <div class="chart"><canvas id="cost-chart" role="img" aria-label="Estimated total cost by method. The values are in the tables."></canvas></div>
+          </section>
+        </div>
+        <div id="charts-panel" class="columns" hidden>
+          <section class="card">
+            <h2>Packaging cost</h2>
+            <p>Average price of the boxes for one order.</p>
+            <div class="chart"><canvas id="price-chart" role="img" aria-label="Packaging cost. The values are in the tables."></canvas></div>
+          </section>
+          <section class="card">
+            <h2>Boxes needed</h2>
+            <p>Average number of boxes for one order.</p>
+            <div class="chart"><canvas id="box-chart" role="img" aria-label="Boxes needed. The values are in the tables."></canvas></div>
+          </section>
+          <section class="card">
+            <h2>How full the boxes are</h2>
+            <p>Item volume as a share of the space inside the boxes.</p>
+            <div class="chart"><canvas id="space-chart" role="img" aria-label="How full the boxes are. The values are in the tables."></canvas></div>
+          </section>
+          <section class="card">
+            <h2>Vehicle use</h2>
+            <p>Average share of the vehicle used by one order. Lower leaves more room for others.</p>
+            <div class="chart"><canvas id="vehicle-chart" role="img" aria-label="Vehicle use. The values are in the tables."></canvas></div>
+          </section>
+          <section class="card">
+            <h2>Packing time</h2>
+            <p>Median time on the computer that runs PackVision. Each gridline up is ten times slower.</p>
+            <div class="chart"><canvas id="time-chart" role="img" aria-label="Packing time. The values are in the tables."></canvas></div>
+          </section>
+        </div>
+        <div id="tables-panel" hidden>
+          <section class="card">
+            <h2>Results by order size</h2>
+            <div class="scroll" tabindex="0"><table id="size-table"></table></div>
+          </section>
+          <section class="card">
+            <h2>Every case</h2>
+            <div class="scroll tall" tabindex="0"><table id="case-table"></table></div>
+          </section>
+        </div>
+        <section id="method-panel" class="card" hidden>
+          <h2>The three methods</h2>
+          <ul>
+            <li><strong>One item per box:</strong> each item gets the smallest box it fits.</li>
+            <li><strong>First fit:</strong> items go into the first open box with room, in the order given. Each box is then swapped for a cheaper one if the items fit.</li>
+            <li><strong>PackVision:</strong> the packer used in this app. It looks for the lowest box price, not the lowest total cost.</li>
+            <li>In all three methods, fragile items may share a box with other items, so that the comparison is fair.</li>
+          </ul>
+          <p>Every packing plan and vehicle load is checked by the independent verifier, and only orders that all three methods completed count in the totals.</p>
+          <h2>How the cost is worked out</h2>
+          <p>Total = box prices + empty litres × filler price + handling per box and per item + trips × (fixed vehicle cost + distance × cost per km).</p>
+          <h2>Limits</h2>
+          <p>Made-up test orders come from your product list, not from real customers. Each order travels alone, so the vehicle cost is the same for every method unless one needs more trips. Prices are assumptions. Results for other products, boxes or prices can differ.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

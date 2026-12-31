@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS products  (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS boxes     (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS vehicles  (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS orders    (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS plans     (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS scan_setups (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS scans (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS recoveries (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS settings (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS loads (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS studies (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS progress (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS load_photo_setups (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS load_photos (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS shipments (id TEXT PRIMARY KEY, body TEXT NOT NULL CHECK (json_valid(body)));
+CREATE TABLE IF NOT EXISTS seeded (key TEXT PRIMARY KEY);

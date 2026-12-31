@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work instructions | PackVision</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231557d0'/%3E%3Cpath d='M12 5l6 3.4v7L12 19l-6-3.6v-7zM6 8.4l6 3.4 6-3.4M12 11.8V19' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b2447">
+  <link rel="preload" href="vendor/manrope/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="importmap">{"imports": {"three": "./vendor/three/three.module.js"}}</script>
+  <link rel="modulepreload" href="js/account.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/common.js">
+  <link rel="modulepreload" href="js/demo-stages.js">
+  <link rel="modulepreload" href="js/device-copy.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="js/order-colors.js">
+  <link rel="modulepreload" href="js/scan.js">
+  <link rel="modulepreload" href="js/shell.js">
+  <link rel="modulepreload" href="js/shipment.js">
+  <link rel="modulepreload" href="js/shipment-state.js">
+  <link rel="modulepreload" href="js/viewer.js">
+  <script type="module" src="js/guide.js"></script>
+</head>
+<body data-page="guide">
+  <div id="shell">
+    <header class="sidebar"><a class="brand" href="index.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>PackVision</a></header>
+    <div class="bar"><div class="title"><h1>Work instructions</h1><p>Follow the steps, one layer at a time.</p></div><div class="journey"><p class="journey-order">Loading…</p><ol><li><a><span class="dot">1</span></a></li></ol></div></div>
+  </div>
+  <main class="work guide">
+    <section class="stage" aria-label="Picture of this layer">
+      <div class="view"><div id="viewer"></div><p id="viewer-error" class="error" hidden></p></div>
+      <p id="view-text" class="quiet" style="padding:10px 20px;margin:0"></p>
+    </section>
+    <aside class="side">
+      <div class="head"><h2 id="title">Work instructions</h2><button id="print" type="button">Print</button></div>
+      <div id="units" class="row" role="group" aria-label="Boxes or trips"></div>
+      <div id="parts" class="row" role="group" aria-label="Steps"></div>
+      <p id="status" role="status"></p>
+      <div id="content"></div>
+      <div id="buttons" class="row"></div>
+      <details id="photo-row" hidden>
+        <summary>Check this layer with a photo (optional)</summary>
+        <p>Stand in front of the open door and take one photo of the whole opening. The four door markers must be visible.</p>
+        <details>
+          <summary>First time: labels and camera</summary>
+          <p><a id="labels" target="_blank" rel="noopener">Print the labels</a>. The sheet says where each one goes.</p>
+          <form id="photo-setup">
+            <div class="grid">
+              <label>Camera to door opening, mm<input name="camera_mm" type="number" min="500" max="5000" step="1" required></label>
+              <label>Printed black square, mm<input name="marker_mm" type="number" min="40" max="130" step="1" required></label>
+              <label>Marker middle outside opening, mm<input name="corner_gap_mm" type="number" min="10" max="300" step="1" required></label>
+              <label>Allowed difference, mm<input name="tolerance_mm" type="number" min="20" max="100" step="1" required></label>
+            </div>
+            <button type="submit">Save</button>
+          </form>
+        </details>
+        <video id="video" muted playsinline hidden></video>
+        <div class="row">
+          <label class="button">Choose photo<input id="photo" type="file" accept="image/*"></label>
+          <button id="camera" type="button">Use camera</button>
+          <button id="capture" type="button" hidden>Take photo</button>
+        </div>
+        <div class="inset">
+          <h3>Try it without a vehicle</h3>
+          <p class="quiet">Draws a photo of this layer on the computer and checks it like a real one. It does not count in your figures.</p>
+          <div class="row"><select id="mistake" aria-label="Mistake in the practice photo"></select><button id="practice" type="button">Practice photo</button></div>
+        </div>
+        <p id="photo-status" role="status"></p>
+        <img id="photo-picture" alt="The photo that was checked" style="width:100%;border-radius:8px" hidden>
+        <ul id="photo-items" class="photo-list"></ul>
+        <button id="correct" type="button" class="primary" hidden>How do I correct it?</button>
+        <div id="correction"></div>
+      </details>
+    </aside>
+  </main>
+  <div id="sheet"></div>
+</body>
+</html>

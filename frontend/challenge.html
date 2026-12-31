@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Judge challenge: PackVision</title>
+  <meta name="description" content="Five packing puzzles in 3D: blocks lie in the wrong place. Guess how many have to come out, and see the fewest.">
+  <link rel="canonical" href="https://packvision.onrender.com/challenge.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231557d0'/%3E%3Cpath d='M12 5l6 3.4v7L12 19l-6-3.6v-7zM6 8.4l6 3.4 6-3.4M12 11.8V19' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b2447">
+  <link rel="preload" href="vendor/manrope/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/explore.css">
+  <link rel="modulepreload" href="js/account.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/box-math.js">
+  <link rel="modulepreload" href="js/box-view.js">
+  <link rel="modulepreload" href="js/common.js">
+  <link rel="modulepreload" href="js/demo-stages.js">
+  <link rel="modulepreload" href="js/device-copy.js">
+  <link rel="modulepreload" href="js/flat-view.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="js/shell.js">
+  <script type="module" src="js/challenge.js"></script>
+</head>
+<body data-page="challenge" data-title="Judge challenge">
+  <div id="shell">
+    <header class="sidebar"><a class="brand" href="index.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>PackVision</a></header>
+    <div class="bar"><div class="title"><h1>Judge challenge</h1><p>Someone packed this box wrong. Guess how many blocks have to come out, and see the answer.</p></div></div>
+  </div>
+  <main class="page">
+    <div class="tabs" id="puzzles" role="tablist" aria-label="Puzzles">
+      <button type="button" role="tab">1. Warm-up</button><button type="button" role="tab">2. Tall box</button><button type="button" role="tab">3. Long box</button><button type="button" role="tab">4. Square box</button><button type="button" role="tab">5. Big box</button>
+    </div>
+    <div id="puzzle" role="tabpanel">
+      <div class="puzzle">
+        <section class="card">
+          <h2>1. Look at the mix-up</h2>
+          <p id="story">A and B lie in this 4 × 3 × 2 box, maybe in the wrong places. C, D and E still have to go in, on the floor or on top. Blocks that go in may be rotated any way. Blocks that stay in keep lying as they are. Nothing may hang over an empty space.</p>
+          <div id="board" class="board"></div>
+          <div class="row controls">
+            <button id="turn-left" type="button">↺ Turn view</button>
+            <button id="turn-right" type="button">Turn view ↻</button>
+            <button id="apart" type="button" aria-pressed="false">Pull layers apart</button>
+          </div>
+          <h3>Pick a mix-up</h3>
+          <div id="mixups" class="choices many"></div>
+          <h3>Or make your own</h3>
+          <p>Drag a block over the floor of the box. Or choose a block here, then move or rotate it.</p>
+          <div class="row controls"><span id="blocks" class="row" role="group" aria-label="Choose a block"></span><span id="arrows" class="row"></span></div>
+          <div class="row controls"><button id="flat" type="button">Rotate on the floor</button><button id="over" type="button">Tip onto another side</button></div>
+          <p id="move-status" role="status" class="unsure"></p>
+        </section>
+        <section class="card">
+          <h2>2. What do you think?</h2>
+          <p id="question">What is the fewest blocks that have to come out of the box, so that all 5 fit?</p>
+          <div id="guess" class="row guesses"></div>
+          <p id="status" role="status" class="quiet">Loading the puzzles…</p>
+          <h3>Still outside, may be rotated</h3>
+          <div id="outside" class="outside"></div>
+          <figure><figcaption>The original plan</figcaption><div id="plan"></div></figure>
+        </section>
+      </div>
+      <section id="answer" class="card" hidden></section>
+      <section class="card">
+        <h2>All mix-ups of this puzzle</h2>
+        <p>This calculates the answer to every ready-made mix-up now. It gives away the answers.</p>
+        <button id="all-run" type="button">Show the answers</button>
+        <p id="all-status" role="status"></p>
+        <ol id="all" class="six"></ol>
+      </section>
+    </div>
+    <details class="card">
+      <summary>How the answer is found and checked</summary>
+      <p>The solver first tries to leave every block where it is. If the others cannot fit, it tries lifting out one block, then two. For each choice it goes through every possible arrangement of the box, with each block in up to six ways round. The first number that works is the fewest, because every smaller choice was ruled out. If several choices are as small, it prefers blocks in the wrong place, then rotating fewer blocks, and then the shortest way, counted in cubes sideways, forwards or back, and up.</p>
+      <p>Then two other parts of PackVision look at the same box. The independent checker, which shares no code with the solver, checks that nothing overlaps, sticks out or floats. The correction feature that PackVision uses for real boxes gives its own number, so you can see whether they agree. It is told which side every block lies on, because a photo from above cannot show that. It may let a block stick out over a gap if the block cannot tip, which these puzzles forbid. So in a mix-up of your own it can sometimes need fewer.</p>
+      <p>These five puzzles were chosen because the obvious answer is often wrong. In the first three boxes, the blocks can lie on the floor in 3,890 ways. In 1,753 of them, lifting out the wrong blocks one by one takes out more than necessary. In 2,824 of them, more has to come out if every block has to go in the way the plan shows it. In the random cases of the <a href="research.html">Research lab</a>, that simple method ties PackVision about nine times out of ten.</p>
+    </details>
+  </main>
+</body>
+</html>

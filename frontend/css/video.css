@@ -1,0 +1,22 @@
+.film { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
+.film .card { margin: 0; }
+.film video { display: block; aspect-ratio: 16 / 9; height: auto; margin: 0; border-radius: 14px; background: var(--navy); }
+.film video::cue { font-family: Manrope, sans-serif; background: rgb(11 36 71 / .85); }
+.film .player .quiet { margin: 12px 0 0; }
+.chapters { margin: 0; padding: 0; list-style: none; }
+.chapters button { display: grid; grid-template-columns: 1fr auto; gap: 10px; width: 100%; padding: 9px 12px; border-color: transparent; background: none; text-align: left; }
+.chapters button:hover { background: var(--back); }
+.chapters button[aria-current] { background: var(--accent-pale); color: var(--accent-dark); font-weight: 700; }
+.chapters time { color: var(--quiet); font-variant-numeric: tabular-nums; }
+.words { margin-top: 18px; }
+.words dl { grid-template-columns: 170px minmax(0, 1fr); gap: 10px 20px; }
+.words dt { color: var(--ink); font-weight: 700; }
+.words dd { max-width: 70ch; }
+@media (max-width: 1100px) {
+  .film { grid-template-columns: minmax(0, 1fr); }
+  .chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+}
+@media (max-width: 560px) {
+  .words dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .words dd { margin-bottom: 12px; }
+}

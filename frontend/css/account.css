@@ -1,0 +1,37 @@
+/* Log in, sign up and the account in the menu. Loaded by account.js, on the website only. */
+.account-row { display: flex; gap: 8px; margin: 12px 6px 10px; }
+.account-button { flex: 1; padding: 9px 12px; border: 1px solid rgb(255 255 255 / .28); border-radius: 9px; background: none; color: #fff; font-weight: 700; text-align: center; }
+.account-button:hover { background: rgb(255 255 255 / .1); }
+.account-button.filled { border-color: var(--teal, var(--yellow)); background: var(--teal, var(--yellow)); color: var(--navy, #2b0f4a); }
+.account-button.filled:hover { filter: brightness(1.08); }
+.account-me { display: flex; align-items: center; gap: 10px; width: calc(100% - 12px); margin: 12px 6px 8px; padding: 6px; border: 0; background: none; color: #fff; text-align: left; }
+.account-me:hover { background: rgb(255 255 255 / .08); }
+.account-me + .account-button { display: block; width: calc(100% - 12px); margin: 0 6px 10px; }
+.account-names { min-width: 0; }
+.account-names > * { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.account-names strong { font-size: 14px; font-weight: 700; }
+.account-names small { color: #a9b7d0; font-size: 12px; }
+.account-face { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--teal, var(--yellow)); color: var(--navy, #2b0f4a); font-size: 13px; font-weight: 700; }
+.account-face.large { width: 64px; height: 64px; margin: 6px auto 14px; font-size: 22px; }
+
+.account-window { box-sizing: border-box; width: min(400px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 34px 36px 26px; border: 0; border-radius: 18px; text-align: center; box-shadow: 0 24px 64px rgb(16 27 51 / .32); }
+.account-window::backdrop { background: rgb(16 27 51 / .55); backdrop-filter: blur(3px); }
+.account-window h2 { margin: 0 0 6px; font-family: var(--display, inherit); font-size: 23px; letter-spacing: -.02em; }
+.account-window p { margin: 0; }
+.account-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--quiet); }
+.account-mark { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 16px; border-radius: 14px; background: var(--navy, #2b0f4a); color: var(--teal, var(--yellow)); }
+.account-mark .icon { width: 30px; height: 30px; }
+.account-window .account-lead { margin-bottom: 20px; color: var(--quiet); overflow-wrap: anywhere; }
+.account-points { display: inline-grid; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; text-align: left; }
+.account-points li { display: flex; align-items: center; gap: 10px; }
+.account-points .icon { color: var(--ok); }
+.account-google { display: grid; place-items: center; min-height: 44px; color: var(--quiet); font-size: 13px; }
+.account-google.busy { opacity: .5; pointer-events: none; }
+.account-window .account-status { min-height: 24px; margin: 8px 0; font-size: 14px; }
+.account-link { padding: 4px; border: 0; background: none; color: var(--accent, var(--blue)); font-weight: 700; }
+.account-link:hover { background: none; text-decoration: underline; }
+.account-window .account-other { padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.account-window .account-small { margin-top: 8px; color: var(--quiet); font-size: 12.5px; }
+.account-small a { white-space: nowrap; }
+.account-wide { width: 100%; }
+.danger-link { color: var(--bad); font-size: 14px; }

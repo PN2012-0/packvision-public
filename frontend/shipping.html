@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Total shipping cost: PackVision</title>
+  <meta name="description" content="The cheapest boxes can cost more in the end. Compare every choice of boxes together with the trips they need.">
+  <link rel="canonical" href="https://packvision.onrender.com/shipping.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231557d0'/%3E%3Cpath d='M12 5l6 3.4v7L12 19l-6-3.6v-7zM6 8.4l6 3.4 6-3.4M12 11.8V19' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b2447">
+  <link rel="preload" href="vendor/manrope/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/explore.css">
+  <link rel="modulepreload" href="js/account.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/common.js">
+  <link rel="modulepreload" href="js/demo-stages.js">
+  <link rel="modulepreload" href="js/device-copy.js">
+  <link rel="modulepreload" href="js/flat-view.js">
+  <link rel="modulepreload" href="js/icons.js">
+  <link rel="modulepreload" href="js/shell.js">
+  <link rel="modulepreload" href="js/shipping-math.js">
+  <script defer src="vendor/chartjs/chart.umd.min.js"></script>
+  <script type="module" src="js/shipping.js"></script>
+</head>
+<body data-page="shipping" data-title="Total shipping cost">
+  <div id="shell">
+    <header class="sidebar"><a class="brand" href="index.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>PackVision</a></header>
+    <div class="bar"><div class="title"><h1>Total shipping cost</h1><p>Choose boxes and trips together, so that the total costs the least.</p></div></div>
+  </div>
+  <main class="page side-form">
+    <form id="inputs" class="card">
+      <h2>Your numbers</h2>
+      <p class="quiet">Every order fits in any of these boxes. Use one unit for all lengths, such as feet.</p>
+      <div class="grid">
+        <label>Orders <input name="orders" type="number" min="1" max="5" value="2" required></label>
+        <label>Kinds of box <select name="kinds"><option>1</option><option selected>2</option><option>3</option></select></label>
+      </div>
+      <div id="cartons"></div>
+      <fieldset class="grid"><legend>Vehicle floor</legend>
+        <label>Length <input name="floor_length" type="number" min="1" max="1000" value="10" required></label>
+        <label>Width <input name="floor_width" type="number" min="1" max="1000" value="4" required></label>
+      </fieldset>
+      <button type="button" id="example">Back to the example</button>
+      <p id="status" role="status"></p>
+    </form>
+    <div>
+      <section class="card">
+        <label class="trip-cost">Cost of one trip <output id="trip-shown"></output>
+          <input id="trip-cost" type="range" min="0" max="2000" step="25" value="1000"></label>
+        <p id="headline"></p>
+        <div id="compare" class="versus"></div>
+      </section>
+      <section class="card">
+        <h2>When does it pay to use fewer trips?</h2>
+        <p id="break-even"></p>
+        <div class="chart"><canvas id="cost-chart" role="img" aria-label="Total cost by the cost of one trip. The values are in the table below."></canvas></div>
+      </section>
+      <section class="card">
+        <h2>Every combination</h2>
+        <div class="scroll tall" tabindex="0"><table id="combinations"></table></div>
+      </section>
+      <details class="card">
+        <summary>How it works, and what it leaves out</summary>
+        <p>PackVision tries every combination of boxes. For each one it finds the smallest number of trips by trying every way to share the boxes over trips and every way to arrange them on the floor. So the answer is exact for these numbers. A separate checker then looks at each arrangement again: every box once, the right size, inside the vehicle and no overlap.</p>
+        <p>It is a model for small cases: up to 5 orders and 3 kinds of box, one layer on the floor, boxes may be turned. It leaves out weight, stacking, filler and work time. All prices are examples that you can change. It does not change your own orders or loads.</p>
+      </details>
+    </div>
+  </main>
+</body>
+</html>

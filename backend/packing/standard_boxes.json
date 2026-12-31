@@ -1,0 +1,14 @@
+[
+  {"id": "std_6_4_4", "name": "6 × 4 × 4 in carton", "inches": [6, 4, 4], "inner_mm": [152, 101, 101]},
+  {"id": "std_8_6_4", "name": "8 × 6 × 4 in carton", "inches": [8, 6, 4], "inner_mm": [203, 152, 101]},
+  {"id": "std_10_8_6", "name": "10 × 8 × 6 in carton", "inches": [10, 8, 6], "inner_mm": [254, 203, 152]},
+  {"id": "std_12_9_6", "name": "12 × 9 × 6 in carton", "inches": [12, 9, 6], "inner_mm": [304, 228, 152]},
+  {"id": "std_12_12_6", "name": "12 × 12 × 6 in carton", "inches": [12, 12, 6], "inner_mm": [304, 304, 152]},
+  {"id": "std_14_10_8", "name": "14 × 10 × 8 in carton", "inches": [14, 10, 8], "inner_mm": [355, 254, 203]},
+  {"id": "std_16_12_8", "name": "16 × 12 × 8 in carton", "inches": [16, 12, 8], "inner_mm": [406, 304, 203]},
+  {"id": "std_12_12_12", "name": "12 × 12 × 12 in carton", "inches": [12, 12, 12], "inner_mm": [304, 304, 304]},
+  {"id": "std_18_12_12", "name": "18 × 12 × 12 in carton", "inches": [18, 12, 12], "inner_mm": [457, 304, 304]},
+  {"id": "std_20_16_12", "name": "20 × 16 × 12 in carton", "inches": [20, 16, 12], "inner_mm": [508, 406, 304]},
+  {"id": "std_24_18_18", "name": "24 × 18 × 18 in carton", "inches": [24, 18, 18], "inner_mm": [609, 457, 457]},
+  {"id": "std_24_24_24", "name": "24 × 24 × 24 in carton", "inches": [24, 24, 24], "inner_mm": [609, 609, 609]}
+]
